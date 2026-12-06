@@ -35,7 +35,19 @@
       "size": 1,
       "health": 10,
       "attack_damage": 10,
-      "subtypes": [ "@BasicSubtype" ]
+      "subtypes": [ "@BasicSubtype" ],
+      "triggers": [ "@TorchHeadAdvance" ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "TorchHeadAdvance",
+      "trigger": "on_spawn",
+      "descriptions": {
+        "english": "[advance].",
+        "chinese": "[advance]。"
+      },
+      "effects": [ "@TorchHeadAdvanceEffect" ]
     }
   ],
   "effects": [
@@ -44,6 +56,11 @@
       "name": "CardEffectSpawnMonster",
       "target_mode": "room",
       "param_character": "@TorchHeadCharacter"
+    },
+    {
+      "id": "TorchHeadAdvanceEffect",
+      "name": "CardEffectFloorRearrange",
+      "target_mode": "self"
     }
   ]
 }

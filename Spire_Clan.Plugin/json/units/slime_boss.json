@@ -33,7 +33,7 @@
       },
       "character_art": "@BasicBannerUnitCharacterArt",
       "size": 2,
-      "health": 40,
+      "health": 30,
       "attack_damage": 10,
       "subtypes": [ "SubtypesData_BannerUnit", "@BasicSubtype" ],
       "triggers": [ "@SlimeBossRevenge" ]

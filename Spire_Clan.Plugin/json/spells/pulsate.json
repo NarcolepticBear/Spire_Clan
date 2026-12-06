@@ -59,7 +59,7 @@
       "id": "PulsateSlay",
       "trigger": "on_kill",
       "descriptions": {
-        "english": "Slay: Friendly units on this floor get +[effect0.upgrade.bonushp][health].",
+        "english": "Friendly units on this floor get +[effect0.upgrade.bonushp][health].",
         "chinese": "斩杀：此层的友方单位获得 +[effect0.upgrade.bonushp][health]。"
       },
       "effects": [

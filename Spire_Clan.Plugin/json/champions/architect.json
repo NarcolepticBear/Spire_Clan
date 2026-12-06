@@ -183,6 +183,18 @@
 			"bonus_damage": 125,
 			"bonus_hp": 50,
 			"trigger_upgrades": [ "@ArchitectManagerHarvestIII" ]
+		},
+		{
+			"id": "ArchitectManagerHarvestBuffIUpgrade",
+			"bonus_damage": 2
+		},
+		{
+			"id": "ArchitectManagerHarvestBuffIIUpgrade",
+			"bonus_damage": 4
+		},
+		{
+			"id": "ArchitectManagerHarvestBuffIIIUpgrade",
+			"bonus_damage": 8
 		}
 	],
 	"character_triggers": [
@@ -222,7 +234,7 @@
 			"id": "ArchitectManagerHarvestI",
 			"trigger": "on_any_unit_death_on_floor",
 			"descriptions": {
-				"english": "Harvest: Friendly units on all floors gain +2 attack."
+				"english": "Friendly units on all floors gain +[effect0.upgrade.bonusdamage] attack."
 			},
 			"effects": [ "@ArchitectManagerHarvestBuffI" ]
 		},
@@ -230,7 +242,7 @@
 			"id": "ArchitectManagerHarvestII",
 			"trigger": "on_any_unit_death_on_floor",
 			"descriptions": {
-				"english": "Harvest: Friendly units on all floors gain +4 attack."
+				"english": "Friendly units on all floors gain +[effect0.upgrade.bonusdamage] attack."
 			},
 			"effects": [ "@ArchitectManagerHarvestBuffII" ]
 		},
@@ -238,7 +250,7 @@
 			"id": "ArchitectManagerHarvestIII",
 			"trigger": "on_any_unit_death_on_floor",
 			"descriptions": {
-				"english": "Harvest: Friendly units on all floors gain +8 attack."
+				"english": "Friendly units on all floors gain +[effect0.upgrade.bonusdamage] attack."
 			},
 			"effects": [ "@ArchitectManagerHarvestBuffIII" ]
 		}
@@ -355,24 +367,27 @@
 		},
 		{
 			"id": "ArchitectManagerHarvestBuffI",
-			"name": "CardEffectBuffDamage",
+			"name": "CardEffectAddTempCardUpgradeToUnits",
 			"target_mode": "tower",
 			"target_team": "monsters",
-			"param_int": 2
+			"param_int_3": 0,
+			"param_upgrade": "@ArchitectManagerHarvestBuffIUpgrade"
 		},
 		{
 			"id": "ArchitectManagerHarvestBuffII",
-			"name": "CardEffectBuffDamage",
+			"name": "CardEffectAddTempCardUpgradeToUnits",
 			"target_mode": "tower",
 			"target_team": "monsters",
-			"param_int": 4
+			"param_int_3": 0,
+			"param_upgrade": "@ArchitectManagerHarvestBuffIIUpgrade"
 		},
 		{
 			"id": "ArchitectManagerHarvestBuffIII",
-			"name": "CardEffectBuffDamage",
+			"name": "CardEffectAddTempCardUpgradeToUnits",
 			"target_mode": "tower",
 			"target_team": "monsters",
-			"param_int": 8
+			"param_int_3": 0,
+			"param_upgrade": "@ArchitectManagerHarvestBuffIIIUpgrade"
 		}
 	],
 	"game_objects": [

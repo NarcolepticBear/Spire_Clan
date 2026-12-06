@@ -1,7 +1,6 @@
 ﻿using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
-using Spire_Clan.Plugin.Code.CardEffects;
 using TrainworksReloaded.Base;
 using TrainworksReloaded.Core;
 using TrainworksReloaded.Core.Extensions;
@@ -52,6 +51,7 @@ namespace Spire_Clan.Plugin
                         "json/spells/relax.json",
                         "json/spells/knowledge_overwhelming.json",
                         "json/spells/war_chant.json",
+                        "json/spells/protruding_spikes.json",
                         "json/spells/pulsate.json",
                         "json/spells/gremlin_gang.json",
                         "json/spells/gremlin_ambush.json",
@@ -96,20 +96,11 @@ namespace Spire_Clan.Plugin
                         "json/relics/basic_artifact.json",
                         "json/relics/red_mask.json",
                         "json/relics/gremlin_horn.json",
-                        "json/relics/blood_vial.json",
-                        "json/relics/gremlin_visage.json",
-                        "json/relics/razor_tooth.json",
                         "json/relics/anchor.json",
-                        "json/relics/glass_eye.json",
-                        "json/relics/shuriken.json"
+                        "json/relics/anchortest.json"
                     );
                 }
             );
-
-            Roundhouse.WhenReady(MyPluginInfo.PLUGIN_GUID, gameDataManager =>
-            {
-                CardEffectBuffDamagePerUnitCount.ConfigureTrackedValues(gameDataManager);
-            });
 
             Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
 

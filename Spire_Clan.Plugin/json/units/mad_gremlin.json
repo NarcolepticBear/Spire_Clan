@@ -34,7 +34,7 @@
       "character_art": "@BasicBannerUnitCharacterArt",
       "size": 1,
       "health": 25,
-      "attack_damage": 10,
+      "attack_damage": 8,
       "subtypes": [ "@GremlinSubtype" ],
       "triggers": [ "@MadGremlinRevenge" ]
     }

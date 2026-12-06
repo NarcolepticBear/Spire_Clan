@@ -10,7 +10,7 @@
         "chinese": "战斗咏叹"
       },
       "descriptions": {
-        "english": "Apply [armor] [effect0.status0.power] to the front friendly unit on each floor. Give +[effect1.upgrade.bonusdamage][attack] to the rear friendly unit on this floor.",
+        "english": "Apply [armor] [effect0.status0.power] to the front friendly unit on each floor. Give +[effect1.upgrade.bonusdamage][attack] to the back friendly unit on each floor.",
         "chinese": "为每层前排友方单位施加 [armor] 20。为每层后排友方单位提供 +20 攻击。"
       },
       "rarity": "uncommon",
@@ -52,7 +52,10 @@
     {
       "id": "WarChantAttackBoost",
       "name": "CardEffectAddTempCardUpgradeToUnits",
-      "target_mode": "back_in_room",
+      "target_mode": {
+        "id": "@back_in_all_rooms",
+        "mod_reference": "Conductor"
+      },
       "target_team": "monsters",
       "param_int_3": 0,
       "param_upgrade": "@WarChantAttackUpgrade"

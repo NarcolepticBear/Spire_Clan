@@ -8,7 +8,7 @@
         "english": "Anchor"
       },
       "descriptions": {
-        "english": "On your first turn, apply 15 Armor to the front friendly unit on each floor."
+        "english": "The front friendly unit on each floor gains 15 Armor when hit."
       },
       "lore_tooltips": [
         {
@@ -16,7 +16,7 @@
         }
       ],
       "lore_style": "herzal",
-      "relic_effects": [ "@AnchorArmorStartOfCombat" ],
+      "relic_effects": [ "@AnchorVanguardRevengeArmor" ],
       "icon": "@BasicArtifactIcon",
       "icon_small": "@BasicArtifactSmallIcon",
       "extensions": [
@@ -27,19 +27,83 @@
             "rarity": "common"
           }
         }
-          ]
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "AnchorVanguardRevengeArmor",
+      "name": "RelicEffectAddTrigger",
+      "triggers": [
+        "@AnchorAddRevengeUpgradeOnVanguard",
+        "@AnchorRemoveRevengeUpgradeOnVanguardLost"
+      ],
+      "param_source_team": "monsters",
+      "param_bool": true
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "AnchorVanguardRevengeUpgrade",
+      "trigger_upgrades": [ "@AnchorVanguardRevenge" ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "AnchorAddRevengeUpgradeOnVanguard",
+      "trigger": "on_vanguard",
+      "descriptions": {
+        "english": "Gain the temporary Armor trigger while this unit is in front."
+      },
+      "effects": [ "@AnchorAddRevengeUpgrade" ],
+      "hide_visual_and_ignore_silence": false
+    },
+    {
+      "id": "AnchorRemoveRevengeUpgradeOnVanguardLost",
+      "trigger": "on_vanguard_lost",
+      "descriptions": {
+        "english": "Remove the temporary Armor trigger when this unit is no longer in front."
+      },
+      "effects": [ "@AnchorRemoveRevengeUpgrade" ],
+      "hide_visual_and_ignore_silence": false
+    },
+    {
+      "id": "AnchorVanguardRevenge",
+      "trigger": "on_hit",
+      "descriptions": {
+        "english": "Gain 15 Armor."
+      },
+      "effects": [ "@AnchorGrantArmor" ],
+      "hide_visual_and_ignore_silence": false
+    }
+  ],
+  "effects": [
+    {
+      "id": "AnchorAddRevengeUpgrade",
+      "name": "CardEffectAddTempCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_upgrade": "@AnchorVanguardRevengeUpgrade",
+      "param_int_3": 1,
+      "hide_tooltip": false
+    },
+    {
+      "id": "AnchorRemoveRevengeUpgrade",
+      "name": "CardEffectRemoveTempUpgradeFromUnit",
+      "target_mode": "self",
+      "param_upgrade": "@AnchorVanguardRevengeUpgrade",
+      "hide_tooltip": false
+    },
+    {
+      "id": "AnchorGrantArmor",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "self",
+      "param_status_effects": [
+        {
+          "status": "armor",
+          "count": 15
         }
       ],
-      "relic_effects": [
-        {
-          "id": "AnchorArmorStartOfCombat",
-          "name": "@RelicEffectAnchorArmorStartOfCombat",
-          "param_status_effects": [
-            {
-              "status": "armor",
-              "count": 15
-            }
-          ]
+      "hide_tooltip": false
     }
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "ProtrudingSpikes",
+      "cost": 2,
+      "card_type": "spell",
+      "names": {
+        "english": "Protruding Spikes",
+        "chinese": "突出尖刺"
+      },
+      "descriptions": {
+        "english": "Apply [spikes] [effect0.status0.power] to a friendly unit.",
+        "chinese": "对一个友方单位施加 [spikes] [effect0.status0.power]。"
+      },
+      "rarity": "uncommon",
+      "targets_room": true,
+      "targetless": false,
+      "class": "@ClassBasic",
+      "card_art": "@BasicCommonSpellCardArt",
+      "effects": [
+        "@ProtrudingSpikesEffect"
+      ],
+      "pools": [
+        "MegaPool"
+      ],
+      "traits": [
+        "@Consume"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "ProtrudingSpikesEffect",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "drop_target_character",
+      "target_team": "monsters",
+      "param_status_effects": [
+        {
+          "status": "spikes",
+          "count": 15
+        }
+      ]
+    }
+  ]
+}

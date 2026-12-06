@@ -1,0 +1,112 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "relics": [
+    {
+      "id": "AnchorTest",
+      "pools": [ "MegaRelicPool" ],
+      "type": "collectable",
+      "names": {
+        "english": "Anchor Test"
+      },
+      "descriptions": {
+        "english": "At the end of battle, the front friendly unit on each floor permanently gains +8 health."
+      },
+      "lore_tooltips": [
+        {
+          "english": "A test relic modeled on Martyr's Signet."
+        }
+      ],
+      "lore_style": "herzal",
+      "relic_effects": [ "@AnchorTestGrantVanguardTriggers" ],
+      "icon": "@BasicArtifactIcon",
+      "icon_small": "@BasicArtifactSmallIcon",
+      "extensions": [
+        {
+          "collectable": {
+            "class": "@ClassBasic",
+            "pools": [ "MegaRelicPool" ],
+            "rarity": "common"
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "AnchorTestGrantVanguardTriggers",
+      "name": "RelicEffectAddTrigger",
+      "triggers": [
+        "@AnchorTestOnVanguard",
+        "@AnchorTestOnVanguardLost"
+      ],
+      "param_source_team": "monsters",
+      "param_bool": true
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "AnchorTestPermanentHealthUpgrade",
+      "bonus_hp": 8,
+      "upgrade_will_be_scaled_by_non_magic_power_trait": true
+    },
+    {
+      "id": "AnchorTestVanguardUpgrade",
+      "trigger_upgrades": [ "@AnchorTestOnEncounterComplete" ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "AnchorTestOnVanguard",
+      "descriptions": {
+        "english": "Gain +8 health permanently at the end of battle."
+      },
+      "trigger": "on_vanguard",
+      "effects": [
+        "@AnchorTestAddVanguardUpgrade"
+      ],
+      "hide_visual_and_ignore_silence": true
+    },
+    {
+      "id": "AnchorTestOnVanguardLost",
+      "trigger": "on_vanguard_lost",
+      "effects": [
+        "@AnchorTestRemoveVanguardUpgrade"
+      ],
+      "hide_visual_and_ignore_silence": true
+    },
+    {
+      "id": "AnchorTestOnEncounterComplete",
+      "trigger": "on_encounter_complete",
+      "effects": [
+        "@AnchorTestGrantPermanentHealth"
+      ],
+      "hide_visual_and_ignore_silence": true
+    }
+  ],
+  "effects": [
+    {
+      "id": "AnchorTestAddVanguardUpgrade",
+      "name": "CardEffectAddTempCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_upgrade": "@AnchorTestVanguardUpgrade",
+      "param_int_3": 1,
+      "hide_tooltip": true
+    },
+    {
+      "id": "AnchorTestRemoveVanguardUpgrade",
+      "name": "CardEffectRemoveTempUpgradeFromUnit",
+      "target_mode": "self",
+      "param_upgrade": "@AnchorTestVanguardUpgrade",
+      "hide_tooltip": true
+    },
+    {
+      "id": "AnchorTestGrantPermanentHealth",
+      "name": "CardEffectAddCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_upgrade": "@AnchorTestPermanentHealthUpgrade",
+      "param_int_3": 2,
+      "param_bool": true,
+      "hide_tooltip": true
+    }
+  ]
+}
